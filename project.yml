@@ -1,0 +1,88 @@
+name: CodeSnap
+options:
+  bundleIdPrefix: com.codesnap
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  CodeSnap:
+    type: application
+    platform: iOS
+    sources:
+      - path: CodeSnap
+        excludes:
+          - "**/.DS_Store"
+    resources:
+      - path: Resources
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        INFOPLIST_FILE: CodeSnap/App/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.codesnap.app
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: YES
+    dependencies:
+      - target: CodeSnapShare
+
+  CodeSnapShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CodeSnapShare
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        INFOPLIST_FILE: CodeSnapShare/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.codesnap.app.share
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+
+  CodeSnapTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CodeSnapTests
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        INFOPLIST_FILE: CodeSnapTests/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.codesnap.tests
+        CODE_SIGN_STYLE: Automatic
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/CodeSnap.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CodeSnap"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+    dependencies:
+      - target: CodeSnap
+
+schemes:
+  CodeSnap:
+    build:
+      targets:
+        CodeSnap: all
+        CodeSnapTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CodeSnapTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
